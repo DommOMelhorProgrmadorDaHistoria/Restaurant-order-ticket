@@ -5,6 +5,6 @@ import rotaPedidos from "./routes/pedidos.routes"
 const app = express()
 app.use(express.json())
 app.use('/itens',rotaItens)
-app.use('/pedidos',(rotaPedidos))
+app.use('/pedidos',rotaPedidos)
 
 export default app
