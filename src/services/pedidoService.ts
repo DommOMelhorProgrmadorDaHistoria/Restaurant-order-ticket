@@ -1,5 +1,5 @@
-export async function criarPedido(dados){
-    if (dados < 0){
-        return res.json
+export async function criarPedido(numero_pedido: number){
+    if (numero_pedido <= 0){
+        throw new Error ("o número é inválido")
     }
 }

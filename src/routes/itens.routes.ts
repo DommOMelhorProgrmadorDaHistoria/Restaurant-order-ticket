@@ -1,10 +1,11 @@
 import {Router} from "express"
-import { buscarItem, buscarItemPorId, criarItem } from "../controllers/itemController"
+import { atualizarItem, buscarItem, buscarItemPorId, criarItem } from "../controllers/itemController"
 const rotaItens = Router()
 
 rotaItens.get('/',buscarItem)
 rotaItens.get('/:id',buscarItemPorId)
 rotaItens.post("/",criarItem)
+rotaItens.put('/:id',atualizarItem)
 
 
 export default rotaItens
