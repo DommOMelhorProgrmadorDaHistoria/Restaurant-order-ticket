@@ -1,7 +1,6 @@
-import pool from "../database/db";
 import type { Request, Response } from "express";
-import {buscarPedidoPorIdRepository, buscarPedidosRepository } from "../repositories/acessDatabase";
-import { criarPedido } from "../services/pedidoService";
+import {buscarPedidoPorIdRepository, buscarPedidosRepository, criarPedidoRepository } from "../repositories/acessDatabase";
+import { validarPedido } from "../validators/pedidoValidator/pedidoValidator";
 
 
 export async function buscarPedido(req: Request, res: Response){
@@ -12,16 +11,18 @@ try{
 
    return res.status(200).json(resultado)
 
- }catch(error){
+}catch(error){
+
     console.error(error)
-    return res.status(500).json({mensagem: "houve um erro no servidor"})
     
- }
+    return res.status(500).json({mensagem: "houve um erro no servidor"})
+   }
 }
 
 export async function buscarPedidoPorNumero(req: Request, res: Response){
    try{
       const {id} = req.params
+
       const resultado = await buscarPedidoPorIdRepository(id)
 
       return res.status(200).json(resultado.rows)
@@ -34,13 +35,22 @@ export async function buscarPedidoPorNumero(req: Request, res: Response){
 }
 
 export async function criarNovoPedido(req: Request, res: Response){
-   let {id} = req.body
-   
+try{
+    const {id}: {id: number} = req.body
 
-   const resultado = await pool.query("INSERT INTO pedidos (numero_pedido) VALUES ($1) RETURNING *",[id])
-   
+      if (!validarPedido(id))
+      {
+        return res.status(400).json("insira um número válido")
+      }
+
+   const resultado = await criarPedidoRepository(id)
 
    return res.status(201).json(resultado.rows[0])
+}
+    catch(error){
+        console.error(error)
+        return res.status(500).json({mensagem: "houve um erro no servidor"})
+    }
 }
 
 

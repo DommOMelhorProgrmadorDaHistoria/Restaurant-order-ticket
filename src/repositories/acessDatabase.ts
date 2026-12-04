@@ -20,6 +20,7 @@ export async function buscarPedidosRepository(){
 
     return resultado.rows
 }
+
 export async function buscarPedidoPorIdRepository(dados: any){
       const resultado = await pool.query(`
       SELECT 
@@ -37,7 +38,20 @@ export async function buscarPedidoPorIdRepository(dados: any){
          INNER JOIN pedidos
          ON pedidos.id_pedido = itens_pedido.pedido_id
 
-      WHERE pedidos.numero_pedido = $1`, [dados])
+WHERE pedidos.numero_pedido = $1`, [dados])
 
-    return resultado
+return resultado
+}
+
+export async function criarPedidoRepository(numero_pedido: number){
+   try {
+      const resultado = await pool.query("INSERT INTO pedidos (numero_pedido) VALUES ($1) RETURNING *", [numero_pedido]);
+
+      return resultado;
+   } catch (error: any) {
+      if (error.code === '23505') { // Unique violation in PostgreSQL
+         throw new Error('Pedido com este número já existe.');
+      }
+      throw error;
+   }
 }
