@@ -43,7 +43,7 @@ WHERE pedidos.numero_pedido = $1`, [dados])
 return resultado
 }
 
-export async function criarPedidoRepository(numero_pedido: number){
+export async function criarPedidoRepository(numero_pedido: any){
    try {
       const resultado = await pool.query("INSERT INTO pedidos (numero_pedido) VALUES ($1) RETURNING *", [numero_pedido]);
 
@@ -54,4 +54,15 @@ export async function criarPedidoRepository(numero_pedido: number){
       }
       throw error;
    }
+}
+export async function deletarPedidoRepository(id: any){
+   try{
+      const resultado = await pool.query('DELETE FROM pedidos WHERE id_pedido = ($1) RETURNING *',[id])
+      return resultado
+   }
+   catch(error: any){
+      throw new Error ("erro interno no servidor")
+   }
+   
+   
 }

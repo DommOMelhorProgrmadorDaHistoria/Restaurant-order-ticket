@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import {buscarPedidoPorIdRepository, buscarPedidosRepository, criarPedidoRepository } from "../repositories/acessDatabase";
+import {buscarPedidoPorIdRepository, buscarPedidosRepository, criarPedidoRepository, deletarPedidoRepository } from "../repositories/acessDatabase";
 import { validarPedido } from "../validators/pedidoValidator/pedidoValidator";
 
 
@@ -45,12 +45,28 @@ try{
 
    const resultado = await criarPedidoRepository(id)
 
-   return res.status(201).json(resultado.rows[0])
+   return res.status(201).json(resultado.rows[id])
 }
     catch(error){
         console.error(error)
         return res.status(500).json({mensagem: "houve um erro no servidor"})
     }
+   }
+export async function deletarPedido(req: Request, res: Response){
+   try{
+      
+   let {id} = req.params
+
+   const resultado = await deletarPedidoRepository(id)
+
+   return res.status(204).json(resultado)
+
+   }catch(error){
+
+      console.error(error)
+
+      return res.status(500).json({mensagem: "houve um erro no servidor"})
+   }
 }
 
 
