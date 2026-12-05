@@ -53,23 +53,24 @@ export async function criarItem(req: Request, res: Response){ // REFATORAR DEPOI
 }
 
 export async function atualizarItem(req: Request, res: Response){
-    const {nome_item, categoria_item, valor_item} = req.body // REFATORAR DEPOIS
+    const {nome_item, categoria_item, valor_item} = req.body
     const {id} = req.params
-
-     if (!validarItem(nome_item)){
-    return res.status(400).json({mensagem: `campo nome_item inválido, tente novamente`})}
-    
-    else if (!validarCategoria(categoria_item)){
-        return res.status(400).json({mensagem: "campo categoria_item inválido"})
-    }
-    else if(!validarValor(valor_item)){
-        return res.status(400).json({mensagem: "campo valor_item inválido"})
-    }
-
 
     const resultado = await pool.query(
         'UPDATE itens SET nome_item = $1, categoria_item = $2, valor_item = $3 WHERE id_item = $4 RETURNING *',[nome_item, categoria_item, valor_item, id]
     )
 
     return res.status(201).json(resultado.rows)
+}
+
+export async function deletarItem(req: Request, res: Response){
+try{
+  const {id} = req.params
+  const resultado = await pool.query('DELETE FROM itens WHERE id_item = $1',[id])
+    
+  return res.status(204).json(resultado)
+
+}catch(error){
+      return res.status(500).json(error)
+    }
 }

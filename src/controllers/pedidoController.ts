@@ -20,15 +20,14 @@ try{
 }
 
 export async function buscarPedidoPorNumero(req: Request, res: Response){
-   try{
-      const {id} = req.params
+try{
+   const {id} = req.params
 
-      const resultado = await buscarPedidoPorIdRepository(id)
+   const resultado = await buscarPedidoPorIdRepository(id)
 
-      return res.status(200).json(resultado.rows)
+   return res.status(200).json(resultado.rows)
       
-   }catch(error)
-   {
+}catch(error){
       console.error(error)
       return res.status(500).json({mensagem: "houve um erro no servidor"})
    }

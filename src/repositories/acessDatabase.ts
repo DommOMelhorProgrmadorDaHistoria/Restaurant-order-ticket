@@ -8,7 +8,8 @@ export async function buscarPedidosRepository(){
        valor_item,
        itens_pedido.quantidade_item,
        pedidos.numero_pedido,
-       (itens.valor_item * itens_pedido.quantidade_item) AS subtotal
+       (itens.valor_item * itens_pedido.quantidade_item) AS subtotal,
+       pedidos.data_pedido
        FROM itens
     
     INNER JOIN itens_pedido
@@ -18,7 +19,8 @@ export async function buscarPedidosRepository(){
     ON pedidos.id_pedido = itens_pedido.pedido_id
     `)
 
-    return resultado.rows
+
+   return resultado.rows
 }
 
 export async function buscarPedidoPorIdRepository(dados: any){
