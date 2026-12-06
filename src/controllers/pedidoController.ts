@@ -1,12 +1,14 @@
 import type { Request, Response } from "express";
-import {buscarPedidoPorIdRepository, buscarPedidosRepository, criarPedidoRepository, deletarPedidoRepository } from "../repositories/acessDatabase";
+import {
+   buscarPedidoPorIdRepository, 
+   buscarPedidosRepository, criarPedidoRepository, 
+   deletarPedidoRepository 
+} from "../repositories/PedidosRepository";
 import { validarPedido } from "../validators/pedidoValidator/pedidoValidator";
 
 
 export async function buscarPedido(req: Request, res: Response){
-
 try{
-
    const resultado = await buscarPedidosRepository()
 
    return res.status(200).json(resultado)
@@ -54,11 +56,11 @@ try{
 export async function deletarPedido(req: Request, res: Response){
    try{
       
-   let {id} = req.params
+      let {id} = req.params
 
-   const resultado = await deletarPedidoRepository(id)
+      const resultado = await deletarPedidoRepository(id)
 
-   return res.status(204).json(resultado)
+      return res.status(204).json(resultado)
 
    }catch(error){
 

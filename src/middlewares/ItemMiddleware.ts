@@ -10,6 +10,7 @@ export function validarAtualizacaoItem(
     next: NextFunction
 ) {
     const { nome_item, categoria_item, valor_item } = req.body;
+    const {id} = req.params
 
     if (!validarItem(nome_item)) {
         return res.status(400).json({
@@ -28,6 +29,7 @@ export function validarAtualizacaoItem(
             mensagem: "campo valor_item inválido"
         });
     }
+   
 
     next();
 }
