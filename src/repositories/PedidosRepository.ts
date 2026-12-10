@@ -9,7 +9,8 @@ export async function buscarPedidosRepository(){
        itens_pedido.quantidade_item,
        pedidos.numero_pedido,
        (itens.valor_item * itens_pedido.quantidade_item) AS subtotal,
-       pedidos.data_pedido
+       pedidos.data_pedido,
+       itens_pedido.status
        FROM itens
     
     INNER JOIN itens_pedido
@@ -32,7 +33,8 @@ export async function buscarPedidoPorIdRepository(dados: any){
          itens_pedido.quantidade_item,
          pedidos.numero_pedido,
          (itens.valor_item * itens_pedido.quantidade_item) AS subtotal,
-         pedidos.data_pedido
+         pedidos.data_pedido,
+         itens_pedido.status
       FROM itens
 
          INNER JOIN itens_pedido

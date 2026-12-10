@@ -12,13 +12,13 @@ import { validarAtualizacaoItem } from "../middlewares/ItemMiddleware"
 const rotaItens = Router()
 
 rotaItens.get('/',buscarItem)
-rotaItens.get('/:id',validarAtualizacaoItem,buscarItemPorId)
+rotaItens.get('/:id',buscarItemPorId)
 
 rotaItens.post("/",validarAtualizacaoItem,criarItem)
 
-rotaItens.put('/:id',validarAtualizacaoItem,atualizarItem)
+rotaItens.put('/:id_item',validarAtualizacaoItem,atualizarItem)
 
-rotaItens.delete('/:id',validarAtualizacaoItem,deletarItem)
+rotaItens.delete('/:id',deletarItem)
 
 
 export default rotaItens

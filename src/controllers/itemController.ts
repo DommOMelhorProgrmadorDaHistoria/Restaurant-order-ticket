@@ -2,7 +2,11 @@ import pool from "../database/db";
 
 import type { Request, Response } from "express";
 
-import { buscarItemPorIdRepository } from "../repositories/ItensRepository";
+import { 
+    atualizarItemRepository, 
+    buscarItemPorIdRepository, 
+    criarItemRepository, 
+    deletarItemRepository } from "../repositories/ItensRepository";
 
 export async function buscarItem(req: Request, res: Response){
     const resultado = await pool.query('SELECT * FROM itens')
@@ -25,8 +29,8 @@ try{
 }
 export async function criarItem(req: Request, res: Response){ // REFATORAR DEPOIS
     const {nome_item,categoria_item,valor_item} = req.body 
-    
-    const resultado =  await pool.query("INSERT INTO itens (nome_item,categoria_item,valor_item)VALUES ($1,$2,$3) RETURNING *",[nome_item,categoria_item,valor_item])
+
+    const resultado = await criarItemRepository(nome_item, categoria_item, valor_item)
 
     return res.json(resultado.rows[0])
 }
@@ -34,11 +38,9 @@ export async function criarItem(req: Request, res: Response){ // REFATORAR DEPOI
 export async function atualizarItem(req: Request, res: Response){
     const {nome_item, categoria_item, valor_item} = req.body
     
-    const {id} = req.params
+    const {id_item} = req.params
 
-    const resultado = await pool.query(
-        'UPDATE itens SET nome_item = $1, categoria_item = $2, valor_item = $3 WHERE id_item = $4 RETURNING *',[nome_item, categoria_item, valor_item, id]
-    )
+    const resultado = await atualizarItemRepository(nome_item, categoria_item, valor_item,id_item)
 
     return res.status(201).json(resultado.rows)
 }
@@ -47,8 +49,8 @@ export async function deletarItem(req: Request, res: Response){
 try{
   const {id} = req.params
 
-  const resultado = await pool.query('DELETE FROM itens WHERE id_item = $1',[id])
-    
+  const resultado = await deletarItemRepository(id)
+  
   return res.status(204).json(resultado)
 
 }catch(error){
