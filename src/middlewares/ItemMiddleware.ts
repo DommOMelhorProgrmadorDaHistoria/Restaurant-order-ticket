@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
-import { validarItem } from "../validators/item.validators/itemValidator";
-import { validarCategoria } from "../validators/item.validators/categoriaValidator";
-import { validarValor } from "../validators/item.validators/valorValidator";
+import { validarItem } from "../modules/funcionarios/manager/validators/item.validators/itemValidator";
+import { validarCategoria } from "../modules/funcionarios/manager/validators/item.validators/categoriaValidator";
+import { validarValor } from "../modules/funcionarios/manager/validators/item.validators/valorValidator";
 
 
 export function validarAtualizacaoItem(

@@ -1,7 +1,8 @@
 import "dotenv/config"
 import express from "express"
-import rotaItens from "./routes/itens.routes"
-import rotaPedidos from "./routes/pedidos.routes"
+rotaItens
+import rotaPedidos from "./modules/funcionarios/garcom/routes/garcom.routes"
+import rotaItens from "./modules/funcionarios/manager/routes/itens.routes"
 const app = express()
 app.use(express.json())
 app.use('/itens',rotaItens)
