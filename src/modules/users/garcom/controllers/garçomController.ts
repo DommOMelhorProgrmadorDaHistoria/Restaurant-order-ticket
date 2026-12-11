@@ -3,8 +3,7 @@ import {
    buscarPedidosRepository,
    buscarPedidoPorIdRepository,
    criarPedidoRepository,
-   deletarPedidoRepository } from "../repositories/PedidosRepository"
-import { validarPedido } from "../validators/pedidoValidator/pedidoValidator";
+   deletarPedidoRepository } from "../../../orders/repositories/PedidosRepository"
 
 
 export async function buscarPedido(req: Request, res: Response){
@@ -39,14 +38,9 @@ export async function criarNovoPedido(req: Request, res: Response){
 try{
     const {id}: {id: number} = req.body
 
-      if (!validarPedido(id))
-      {
-        return res.status(400).json("insira um número válido")
-      }
-
    const resultado = await criarPedidoRepository(id)
 
-   return res.status(201).json(resultado.rows[id])
+   return res.status(201).json(resultado.rows)
 }
     catch(error){
         console.error(error)

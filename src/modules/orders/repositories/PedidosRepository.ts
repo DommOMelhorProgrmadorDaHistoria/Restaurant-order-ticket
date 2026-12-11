@@ -1,4 +1,4 @@
-import pool from "../../../../database/db"
+import pool from "../../../database/db"
 
 export async function buscarPedidosRepository(){
     const resultado = await pool.query(`
@@ -48,9 +48,9 @@ WHERE pedidos.numero_pedido = $1`, [dados])
 return resultado
 }
 
-export async function criarPedidoRepository(numero_pedido: any){
+export async function criarPedidoRepository(id: any){
    try {
-      const resultado = await pool.query("INSERT INTO pedidos (numero_pedido) VALUES ($1) RETURNING *", [numero_pedido]);
+      const resultado = await pool.query("INSERT INTO pedidos (numero_pedido) VALUES ($1) RETURNING *", [id]);
 
       return resultado;
    } catch (error: any) {

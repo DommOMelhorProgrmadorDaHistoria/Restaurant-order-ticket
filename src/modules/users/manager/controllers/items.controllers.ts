@@ -7,7 +7,7 @@ import {
     buscarItemPorIdRepository, 
     criarItemRepository, 
     deletarItemRepository 
-} from "../repositories/itemsRepository"
+} from "../../../itens/repositories/itemsRepository"
 
 export async function buscarItem(req: Request, res: Response){
     const resultado = await pool.query('SELECT * FROM itens')
