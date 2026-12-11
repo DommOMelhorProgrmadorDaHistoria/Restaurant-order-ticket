@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
-import { validarItem } from "../modules/funcionarios/manager/validators/item.validators/itemValidator";
-import { validarCategoria } from "../modules/funcionarios/manager/validators/item.validators/categoriaValidator";
-import { validarValor } from "../modules/funcionarios/manager/validators/item.validators/valorValidator";
+import { validarItem } from "../modules/users/manager/validators/item.validators/itemValidator";
+import { validarCategoria } from "../modules/users/manager/validators/item.validators/categoriaValidator";
+import { validarValor } from "../modules/users/manager/validators/item.validators/valorValidator";
 
 
 export function validarAtualizacaoItem(
@@ -10,7 +10,6 @@ export function validarAtualizacaoItem(
     next: NextFunction
 ) {
     const { nome_item, categoria_item, valor_item } = req.body;
-    const {id} = req.params
 
     if (!validarItem(nome_item)) {
         return res.status(400).json({

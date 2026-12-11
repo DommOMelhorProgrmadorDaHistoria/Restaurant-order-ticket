@@ -1,9 +1,9 @@
 import type { Request, Response } from "express";
-import {
-   buscarPedidoPorIdRepository, 
-   buscarPedidosRepository, criarPedidoRepository, 
-   deletarPedidoRepository 
-} from "../repositories/PedidosRepository";
+import { 
+   buscarPedidosRepository,
+   buscarPedidoPorIdRepository,
+   criarPedidoRepository,
+   deletarPedidoRepository } from "../repositories/PedidosRepository"
 import { validarPedido } from "../validators/pedidoValidator/pedidoValidator";
 
 
