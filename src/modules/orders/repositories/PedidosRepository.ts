@@ -43,9 +43,8 @@ export async function buscarPedidoPorIdRepository(dados: any){
          INNER JOIN pedidos
          ON pedidos.id_pedido = itens_pedido.pedido_id
 
-WHERE pedidos.numero_pedido = $1`, [dados])
-
-return resultado
+   WHERE pedidos.id_pedido = $1`, [dados])
+      return resultado
 }
 
 export async function criarPedidoRepository(id: any){

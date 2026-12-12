@@ -1,0 +1,11 @@
+import pool from "../../../database/db";
+
+export async function abrirComandaRepository(id_comanda: any){
+const resultado = await pool.query(`
+    update comandas 
+    SET status = 'aberta'
+    WHERE id_comanda = $1
+    RETURNING *
+`,[id_comanda])
+return resultado
+}
