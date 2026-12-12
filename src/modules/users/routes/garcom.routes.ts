@@ -5,7 +5,10 @@ import {
     criarNovoPedido, 
     deletarPedido 
 } from "../controllers/garçomController";
-import { PedidoMiddleware, requestPedidoMiddleware } from "../../../orders/middleware/OrderMiddleware";
+import { PedidoMiddleware, 
+        requestPedidoMiddleware 
+} from "../../orders/middleware/OrderMiddleware";
+
 
 
 const rotaPedidos = Router()

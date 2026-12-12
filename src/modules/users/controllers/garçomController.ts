@@ -3,7 +3,7 @@ import {
    buscarPedidosRepository,
    buscarPedidoPorIdRepository,
    criarPedidoRepository,
-   deletarPedidoRepository } from "../../../orders/repositories/PedidosRepository"
+   deletarPedidoRepository } from "../../orders/repositories/PedidosRepository"
 
 
 export async function buscarPedido(req: Request, res: Response){

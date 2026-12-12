@@ -1,4 +1,4 @@
-import pool from "../../../../database/db";
+import pool from "../../../database/db";
 
 import type { Request, Response } from "express";
 
@@ -7,7 +7,7 @@ import {
     buscarItemPorIdRepository, 
     criarItemRepository, 
     deletarItemRepository 
-} from "../../../itens/repositories/itemsRepository"
+} from "../../itens/repositories/itemsRepository"
 
 export async function buscarItem(req: Request, res: Response){
     const resultado = await pool.query('SELECT * FROM itens')
