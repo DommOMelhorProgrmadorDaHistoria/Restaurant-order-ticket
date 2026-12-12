@@ -1,22 +1,23 @@
 import {Router} from "express"
 import {
-    atualizarItem, 
-    buscarItem, 
-    buscarItemPorId, 
-    criarItem, 
-    deletarItem 
+    atualizarItemController, 
+    buscarItemController, 
+    buscarItemPorIdController, 
+    criarItemController, 
+    deletarItemController 
 } from "../controllers/items.controllers"
 import { validarAtualizacaoItem } from "../../itens/middlewares/ItemMiddleware"
 const rotaItens = Router()
 
-rotaItens.get('/',buscarItem)
-rotaItens.get('/:id',buscarItemPorId)
+rotaItens.get('/',buscarItemController)
 
-rotaItens.post("/",validarAtualizacaoItem,criarItem)
+rotaItens.get('/:id',buscarItemPorIdController)
 
-rotaItens.put('/:id_item',validarAtualizacaoItem,atualizarItem)
+rotaItens.post("/",validarAtualizacaoItem,criarItemController)
 
-rotaItens.delete('/:id',deletarItem)
+rotaItens.put('/:id_item',validarAtualizacaoItem,atualizarItemController)
+
+rotaItens.delete('/:id',deletarItemController)
 
 
 export default rotaItens

@@ -6,7 +6,7 @@ import {
    deletarPedidoRepository } from "../../orders/repositories/PedidosRepository"
 
 
-export async function buscarPedido(req: Request, res: Response){
+export async function buscarPedidoController(req: Request, res: Response){
 try{
    const resultado = await buscarPedidosRepository()
 
@@ -20,7 +20,7 @@ try{
    }
 }
 
-export async function buscarPedidoPorNumero(req: Request, res: Response){
+export async function buscarPedidoPorIdController(req: Request, res: Response){
 try{
    const {id} = req.params
 
@@ -34,7 +34,7 @@ try{
    }
 }
 
-export async function criarNovoPedido(req: Request, res: Response){
+export async function criarPedidoController(req: Request, res: Response){
 try{
     const {id}: {id: number} = req.body
 
@@ -47,7 +47,7 @@ try{
         return res.status(500).json({mensagem: "houve um erro no servidor"})
     }
    }
-export async function deletarPedido(req: Request, res: Response){
+export async function deletarPedidoController(req: Request, res: Response){
    try{
       
       let {id} = req.params

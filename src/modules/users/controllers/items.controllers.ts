@@ -9,12 +9,12 @@ import {
     deletarItemRepository 
 } from "../../itens/repositories/itemsRepository"
 
-export async function buscarItem(req: Request, res: Response){
+export async function buscarItemController(req: Request, res: Response){
     const resultado = await pool.query('SELECT * FROM itens')
 
     return res.status(200).json(resultado.rows)
 }
-export async function buscarItemPorId(req: Request, res: Response){ // REFATORAR DEPOIS
+export async function buscarItemPorIdController(req: Request, res: Response){ // REFATORAR DEPOIS
     
 try{
     const {id} = req.params
@@ -28,7 +28,7 @@ try{
 }
 
 }
-export async function criarItem(req: Request, res: Response){ // REFATORAR DEPOIS
+export async function criarItemController(req: Request, res: Response){ // REFATORAR DEPOIS
     const {nome_item,categoria_item,valor_item} = req.body 
 
     const resultado = await criarItemRepository(nome_item, categoria_item, valor_item)
@@ -36,7 +36,7 @@ export async function criarItem(req: Request, res: Response){ // REFATORAR DEPOI
     return res.json(resultado.rows[0])
 }
 
-export async function atualizarItem(req: Request, res: Response){
+export async function atualizarItemController(req: Request, res: Response){
     const {nome_item, categoria_item, valor_item} = req.body
     
     const {id_item} = req.params
@@ -46,7 +46,7 @@ export async function atualizarItem(req: Request, res: Response){
     return res.status(201).json(resultado.rows)
 }
 
-export async function deletarItem(req: Request, res: Response){
+export async function deletarItemController(req: Request, res: Response){
 try{
   const {id} = req.params
 
