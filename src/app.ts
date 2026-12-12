@@ -13,6 +13,6 @@ app.use('/itens',rotaItens)
 
 app.use('/pedidos',rotaPedidos)
 
-app.use('/abrirComanda',rotaComandas)
+app.use('/comandas',rotaComandas)
 
 export default app

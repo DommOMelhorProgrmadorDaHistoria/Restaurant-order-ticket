@@ -9,3 +9,13 @@ const resultado = await pool.query(`
 `,[id_comanda])
 return resultado
 }
+export async function fecharComandaRepository(id_comanda: any){
+    const resultado = await pool.query 
+    (`
+        update comandas
+        SET status = 'fechada'
+        WHERE id_comanda = $1
+        RETURNING *`
+    ,[id_comanda])
+    return resultado
+}
