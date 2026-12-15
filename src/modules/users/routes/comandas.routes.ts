@@ -1,5 +1,5 @@
 import { Router } from "express";
-import {abrirComandaController, fecharComandaController } from "../../comandas/controllers/comandaController";
+import {abrirComandaController, fecharComandaController } from "../../tabs/controllers/comandaController";
 
 const rotaComandas = Router()
 

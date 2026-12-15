@@ -7,7 +7,7 @@ import {
     buscarItemPorIdRepository, 
     criarItemRepository, 
     deletarItemRepository 
-} from "../../itens/repositories/itemsRepository"
+} from "../../items/repositories/itemsRepository"
 
 export async function buscarItemController(req: Request, res: Response){
     try {

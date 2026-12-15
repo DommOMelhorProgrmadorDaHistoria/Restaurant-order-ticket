@@ -32,25 +32,32 @@ export async function buscarPedidosRepository(){
 
 export async function buscarPedidoPorIdRepository(dados: any){
    const resultado = await pool.query(`
-      SELECT 
-         nome_item,
-         categoria_item,
-         valor_item,
-         itens_pedido.quantidade_item,
+       SELECT 
+         itens.nome_item,
+         itens.categoria_item,
+         itens.valor_item,
+            SUM(itens_pedido.quantidade_item) AS quantidade_item,
          pedidos.numero_pedido,
-         (itens.valor_item * itens_pedido.quantidade_item) AS subtotal,
+            SUM(itens.valor_item * itens_pedido.quantidade_item) AS subtotal,
          pedidos.data_pedido,
          itens_pedido.status
       FROM itens
-
-         INNER JOIN itens_pedido
-         ON itens.id_item = itens_pedido.item_id
-
-         INNER JOIN pedidos
-         ON pedidos.id_pedido = itens_pedido.pedido_id
-
-   WHERE pedidos.id_pedido = $1`, [dados])
+   INNER JOIN itens_pedido
+     ON itens.id_item = itens_pedido.item_id
+   INNER JOIN pedidos
+    ON pedidos.id_pedido = itens_pedido.pedido_id
+    WHERE pedidos.id_pedido = $1
+      GROUP BY 
+         pedidos.numero_pedido,
+         itens.id_item,
+         itens.nome_item,
+         itens.categoria_item,
+         itens.valor_item,
+         pedidos.data_pedido,
+         itens_pedido.status;
+         `,[dados])
       return resultado
+      
 }
 
 export async function criarPedidoRepository(id: string, id_comanda: string){

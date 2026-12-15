@@ -6,7 +6,7 @@ import {
     criarItemController, 
     deletarItemController 
 } from "../controllers/items.controllers"
-import { validarAtualizacaoItem } from "../../itens/middlewares/ItemMiddleware"
+import { validarAtualizacaoItem } from "../../items/middlewares/ItemMiddleware"
 const rotaItens = Router()
 
 rotaItens.get('/',buscarItemController)
