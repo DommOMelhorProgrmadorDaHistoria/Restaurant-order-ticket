@@ -2,6 +2,7 @@ import type { Request, Response, NextFunction } from "express";
 import { validarItem } from "../validators/item.validators/itemValidator";
 import { validarValor } from "../validators/item.validators/valorValidator";
 import { validarCategoria } from "../validators/item.validators/categoriaValidator";
+import { buscarItemPorIdRepository } from "../repositories/itemsRepository";
 
 export function validarAtualizacaoItem(
     req: Request,
@@ -30,4 +31,14 @@ export function validarAtualizacaoItem(
    
 
     next();
+}
+export async function validarRequestItem(req: Request, res: Response, next: NextFunction){
+    const {id} = req.params
+
+    const resultado = await buscarItemPorIdRepository(id)
+    if (! resultado || resultado.rowCount === 0){
+        return res.status(404).json({mensagem: "item não encontrado"})
+    }
+    
+    next()
 }
