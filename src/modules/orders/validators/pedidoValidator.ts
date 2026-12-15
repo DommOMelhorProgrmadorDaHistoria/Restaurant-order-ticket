@@ -1,15 +1,12 @@
-import { buscarPedidoPorIdRepository, criarPedidoRepository } from "../repositories/PedidosRepository"
-export function validarPedido(id: number){
-    if (!id || id <= 0){
-        return false
-    }
-    return true
+
+export function validarPedido(id: unknown): boolean {
+    return typeof id === "number" && Number.isInteger(id) && id > 0
 }
-export function validarRequestPedido(id: any){
-     if (!id || id <=0){
-        return false
-    }
-    return true
+
+export function validarRequestPedido(id: unknown): boolean {
+    return typeof id === "string" &&
+        /^[1-9]\d*$/.test(id) &&
+        Number.isSafeInteger(Number(id))
 }
 
  

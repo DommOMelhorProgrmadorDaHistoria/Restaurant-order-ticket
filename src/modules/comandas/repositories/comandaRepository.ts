@@ -19,3 +19,9 @@ export async function fecharComandaRepository(id_comanda: any){
     ,[id_comanda])
     return resultado
 }
+export async function adicionarPedido(id_comanda: any){
+    const resultado = await pool.query(`
+        INSERT INTO comandas (id_itens_pedido)
+            `)
+}
+

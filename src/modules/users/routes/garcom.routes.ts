@@ -17,6 +17,6 @@ rotaPedidos.get('/:id',requestPedidoMiddleware,buscarPedidoPorIdController)
 
 rotaPedidos.post('',PedidoMiddleware,criarPedidoController)
 
-rotaPedidos.delete('/:id',deletarPedidoController)
+rotaPedidos.delete('/:id',requestPedidoMiddleware,deletarPedidoController)
 
 export default rotaPedidos

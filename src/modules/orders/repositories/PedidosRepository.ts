@@ -2,30 +2,36 @@ import pool from "../../../database/db"
 
 export async function buscarPedidosRepository(){
     const resultado = await pool.query(`
-      SELECT 
-       nome_item,
-       categoria_item,
-       valor_item,
-       itens_pedido.quantidade_item,
-       pedidos.numero_pedido,
-       (itens.valor_item * itens_pedido.quantidade_item) AS subtotal,
-       pedidos.data_pedido,
-       itens_pedido.status
-       FROM itens
-    
-    INNER JOIN itens_pedido
-    ON itens.id_item = itens_pedido.item_id
-    
-    INNER JOIN pedidos
+     SELECT 
+         itens.nome_item,
+         itens.categoria_item,
+         itens.valor_item,
+            SUM(itens_pedido.quantidade_item) AS quantidade_item,
+         pedidos.numero_pedido,
+            SUM(itens.valor_item * itens_pedido.quantidade_item) AS subtotal,
+         pedidos.data_pedido,
+         itens_pedido.status
+      FROM itens
+   INNER JOIN itens_pedido
+     ON itens.id_item = itens_pedido.item_id
+   INNER JOIN pedidos
     ON pedidos.id_pedido = itens_pedido.pedido_id
-    `)
+      GROUP BY 
+         pedidos.numero_pedido,
+         itens.id_item,
+         itens.nome_item,
+         itens.categoria_item,
+         itens.valor_item,
+         pedidos.data_pedido,
+         itens_pedido.status;
+      `)
 
 
    return resultado.rows
 }
 
 export async function buscarPedidoPorIdRepository(dados: any){
-      const resultado = await pool.query(`
+   const resultado = await pool.query(`
       SELECT 
          nome_item,
          categoria_item,
@@ -47,12 +53,15 @@ export async function buscarPedidoPorIdRepository(dados: any){
       return resultado
 }
 
-export async function criarPedidoRepository(id: any){
+export async function criarPedidoRepository(id: string){
    try {
-      const resultado = await pool.query("INSERT INTO pedidos (numero_pedido) VALUES ($1) RETURNING *", [id]);
+      const resultado = await pool.query(`
+         INSERT INTO pedidos (numero_pedido) 
+         VALUES ($1) RETURNING *`, [id]
+      );
 
       return resultado;
-   } catch (error: any) {
+   }  catch (error: any) {
       if (error.code === '23505') { // Unique violation in PostgreSQL
          throw new Error('Pedido com este número já existe.');
       }

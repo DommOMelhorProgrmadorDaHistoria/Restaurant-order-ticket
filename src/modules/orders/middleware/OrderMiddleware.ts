@@ -6,17 +6,26 @@ export function PedidoMiddleware(req: Request, res: Response, next: NextFunction
   const {id} = req.body
 
     if (!validarPedido(id)){
-        return res.status(400).json({mensagem: "numero do pedido inválido, tente novamente"})
+        return res.status(400).json({mensagem: "Número do pedido inválido. Use apenas números positivos."})
     }  
     next()
 }
 export async function requestPedidoMiddleware(req: Request, res: Response, next: NextFunction){
-    const {id} = req.params
+    try {
+        const {id} = req.params
 
-    const resultado = await buscarPedidoPorIdRepository(id)
+        if (!validarRequestPedido(id)) {
+            return res.status(400).json({mensagem: "Número do pedido inválido. Use apenas números positivos."})
+        }
 
-    if (!resultado || resultado.rowCount === 0){
-        return res.status(404).json({mensagem: "pedido não encontrado"})
+        const resultado = await buscarPedidoPorIdRepository(id)
+
+        if (!resultado || resultado.rowCount === 0){
+            return res.status(404).json({mensagem: "pedido não encontrado"})
+        }
+        next()
+    } catch (error) {
+        console.error(error)
+        return res.status(500).json({mensagem: "erro interno no servidor"})
     }
-    next()
 }

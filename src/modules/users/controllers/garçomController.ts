@@ -6,7 +6,7 @@ import {
    deletarPedidoRepository } from "../../orders/repositories/PedidosRepository"
 
 
-export async function buscarPedidoController(req: Request, res: Response){
+export async function buscarPedidoController(req: Request, res: Response): Promise<Response>{
 try{
    const resultado = await buscarPedidosRepository()
 
@@ -20,7 +20,7 @@ try{
    }
 }
 
-export async function buscarPedidoPorIdController(req: Request, res: Response){
+export async function buscarPedidoPorIdController(req: Request, res: Response): Promise<Response>{
 try{
    const {id} = req.params
 
@@ -36,7 +36,7 @@ try{
 
 export async function criarPedidoController(req: Request, res: Response){
 try{
-    const {id}: {id: number} = req.body
+    const {id}: {id: string} = req.body
 
    const resultado = await criarPedidoRepository(id)
 
@@ -50,11 +50,15 @@ try{
 export async function deletarPedidoController(req: Request, res: Response){
    try{
       
-      let {id} = req.params
+      const {id} = req.params
 
       const resultado = await deletarPedidoRepository(id)
 
-      return res.status(204).json(resultado)
+      if (resultado.rowCount === 0) {
+         return res.status(404).json({mensagem: "pedido não encontrado"})
+      }
+
+      return res.status(204).send()
 
    }catch(error){
 
