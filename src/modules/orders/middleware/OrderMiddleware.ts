@@ -3,11 +3,20 @@ import { validarPedido, validarRequestPedido } from "../validators/pedidoValidat
 import { buscarPedidoPorIdRepository } from "../repositories/PedidosRepository";
 export function PedidoMiddleware(req: Request, res: Response, next: NextFunction)
 {
-  const {id} = req.body
+  const {id, id_comanda} = req.body ?? {}
 
     if (!validarPedido(id)){
         return res.status(400).json({mensagem: "Número do pedido inválido. Use apenas números positivos."})
-    }  
+    }
+
+    if (
+        id_comanda === undefined ||
+        id_comanda === null ||
+        (typeof id_comanda === "string" && id_comanda.trim() === "")
+    ) {
+        return res.status(400).json({mensagem: "O id_comanda é obrigatório."})
+    }
+
     next()
 }
 export async function requestPedidoMiddleware(req: Request, res: Response, next: NextFunction){

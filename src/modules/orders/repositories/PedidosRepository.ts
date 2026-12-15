@@ -53,11 +53,11 @@ export async function buscarPedidoPorIdRepository(dados: any){
       return resultado
 }
 
-export async function criarPedidoRepository(id: string){
+export async function criarPedidoRepository(id: string, id_comanda: string){
    try {
       const resultado = await pool.query(`
-         INSERT INTO pedidos (numero_pedido) 
-         VALUES ($1) RETURNING *`, [id]
+         INSERT INTO pedidos (numero_pedido, id_comanda) 
+         VALUES ($1,$2) RETURNING *`, [id,id_comanda]
       );
 
       return resultado;

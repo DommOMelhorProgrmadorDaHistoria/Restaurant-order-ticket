@@ -37,8 +37,9 @@ try{
 export async function criarPedidoController(req: Request, res: Response){
 try{
     const {id}: {id: string} = req.body
+    const {id_comanda} = req.body
 
-   const resultado = await criarPedidoRepository(id)
+   const resultado = await criarPedidoRepository(id,id_comanda)
 
    return res.status(201).json(resultado.rows)
 }
