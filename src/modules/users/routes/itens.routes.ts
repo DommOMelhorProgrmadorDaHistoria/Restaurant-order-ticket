@@ -6,16 +6,16 @@ import {
     criarItemController, 
     deletarItemController 
 } from "../controllers/items.controllers"
-import { validarAtualizacaoItem, validarRequestItem } from "../../items/middlewares/ItemMiddleware"
+import { validarItemBody, validarRequestItem } from "../../items/middlewares/ItemMiddleware"
 const rotaItens = Router()
 
 rotaItens.get('/',buscarItemController)
 
 rotaItens.get('/:id',validarRequestItem,buscarItemPorIdController)
 
-rotaItens.post("/",validarAtualizacaoItem,criarItemController)
+rotaItens.post("/",validarItemBody,criarItemController)
 
-rotaItens.put('/:id_item',validarAtualizacaoItem,atualizarItemController)
+rotaItens.put('/:id_item',validarItemBody,atualizarItemController)
 
 rotaItens.delete('/:id',deletarItemController)
 

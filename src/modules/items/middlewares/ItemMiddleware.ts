@@ -4,7 +4,7 @@ import { validarValor } from "../validators/item.validators/valorValidator";
 import { validarCategoria } from "../validators/item.validators/categoriaValidator";
 import { buscarItemPorIdRepository } from "../repositories/itemsRepository";
 
-export function validarAtualizacaoItem(
+export function validarItemBody(
     req: Request,
     res: Response,
     next: NextFunction
@@ -33,12 +33,18 @@ export function validarAtualizacaoItem(
     next();
 }
 export async function validarRequestItem(req: Request, res: Response, next: NextFunction){
-    const {id} = req.params
-
-    const resultado = await buscarItemPorIdRepository(id)
-    if (! resultado || resultado.rowCount === 0){
-        return res.status(404).json({mensagem: "item não encontrado"})
+    interface RequestParams {
+        id?: string;
     }
+    const {id}: RequestParams = req.params ?? {}
+
+    if (typeof id !== "string" || 
+        isNaN(Number(id)) || id.trim() === "" || Number(id) <= 0 || !Number.isInteger(Number(id))
+       ){
+        return res.status(400).json({ mensagem: "id inválido" })
+    }
+
+    
     
     next()
 }
