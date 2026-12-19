@@ -5,7 +5,7 @@ import {
     criarPedidoController, 
     deletarPedidoController 
 } from "../controllers/garçomController";
-import { PedidoMiddleware, requestPedidoMiddleware } from "../../orders/middleware/OrderMiddleware";
+import { validarRequestPedidoMiddleware, validarBodyPedido } from "../../orders/middleware/OrderMiddleware";
 
 
 
@@ -13,10 +13,10 @@ const rotaPedidos = Router()
 
 rotaPedidos.get('',buscarPedidoController)
 
-rotaPedidos.get('/:id',requestPedidoMiddleware,buscarPedidoPorIdController)
+rotaPedidos.get('/:id',validarRequestPedidoMiddleware,buscarPedidoPorIdController)
 
-rotaPedidos.post('',PedidoMiddleware,criarPedidoController)
+rotaPedidos.post('',validarBodyPedido,criarPedidoController)
 
-rotaPedidos.delete('/:id',requestPedidoMiddleware,deletarPedidoController)
+rotaPedidos.delete('/:id',validarRequestPedidoMiddleware,deletarPedidoController)
 
 export default rotaPedidos

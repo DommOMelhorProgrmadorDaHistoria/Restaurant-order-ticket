@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import { validarPedido, validarRequestPedido } from "../validators/pedidoValidator";
 import { buscarPedidoPorIdRepository } from "../repositories/PedidosRepository";
-export function PedidoMiddleware(req: Request, res: Response, next: NextFunction)
+export function validarBodyPedido(req: Request, res: Response, next: NextFunction)
 {
   const {id, id_comanda} = req.body ?? {}
 
@@ -19,15 +19,16 @@ export function PedidoMiddleware(req: Request, res: Response, next: NextFunction
 
     next()
 }
-export async function requestPedidoMiddleware(req: Request, res: Response, next: NextFunction){
+export async function validarRequestPedidoMiddleware(req: Request, res: Response, next: NextFunction){
     try {
         const {id} = req.params
 
         if (!validarRequestPedido(id)) {
             return res.status(400).json({mensagem: "Número do pedido inválido. Use apenas números positivos."})
         }
+        const numberId = Number(id)
 
-        const resultado = await buscarPedidoPorIdRepository(id)
+        const resultado = await buscarPedidoPorIdRepository(numberId)
 
         if (!resultado || resultado.rowCount === 0){
             return res.status(404).json({mensagem: "pedido não encontrado"})

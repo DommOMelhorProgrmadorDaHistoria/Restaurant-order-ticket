@@ -1,6 +1,6 @@
 import pool from "../../../database/db";
 
-export async function abrirComandaRepository(id_comanda: any){
+export async function abrirComandaRepository(id_comanda: number){
 const resultado = await pool.query(`
     update comandas 
     SET status = 'aberta'
@@ -9,7 +9,7 @@ const resultado = await pool.query(`
 `,[id_comanda])
 return resultado
 }
-export async function fecharComandaRepository(id_comanda: any){
+export async function fecharComandaRepository(id_comanda: number){
     const resultado = await pool.query 
     (`
         update comandas
@@ -19,7 +19,7 @@ export async function fecharComandaRepository(id_comanda: any){
     ,[id_comanda])
     return resultado
 }
-export async function adicionarPedido(id_comanda: any){
+export async function adicionarPedido(id_comanda: number, id_pedido: number){
     const resultado = await pool.query(`
         INSERT INTO comandas (id_itens_pedido)
             `)

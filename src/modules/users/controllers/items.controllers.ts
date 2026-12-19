@@ -24,8 +24,9 @@ export async function buscarItemPorIdController(req: Request, res: Response){
     
 try{
     const {id} = req.params
+    const numberId = Number(id)
 
-    const resultado = await buscarItemPorIdRepository(id)
+    const resultado = await buscarItemPorIdRepository(numberId)
 
     return res.json(resultado.rows[0])
 
@@ -51,8 +52,9 @@ export async function atualizarItemController(req: Request, res: Response){
     const {nome_item, categoria_item, valor_item} = req.body
     
     const {id_item} = req.params
+    const numberId = Number(id_item)
 
-    const resultado = await atualizarItemRepository(nome_item, categoria_item, valor_item,id_item)
+    const resultado = await atualizarItemRepository(nome_item, categoria_item, valor_item,numberId)
 
     return res.status(201).json(resultado.rows)
 }
@@ -60,8 +62,8 @@ export async function atualizarItemController(req: Request, res: Response){
 export async function deletarItemController(req: Request, res: Response){
     try{
         const {id} = req.params
-        
-        const resultado = await deletarItemRepository(id)
+        const numberId = Number(id)
+        const resultado = await deletarItemRepository(numberId)
 
         return res.status(204).json(resultado)
 

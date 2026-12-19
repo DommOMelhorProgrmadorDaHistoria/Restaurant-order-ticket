@@ -1,5 +1,5 @@
 import pool from "../../../database/db"
-
+import type { QueryResult } from "pg"
 export async function buscarPedidosRepository(){
     const resultado = await pool.query(`
      SELECT 
@@ -30,7 +30,7 @@ export async function buscarPedidosRepository(){
    return resultado.rows
 }
 
-export async function buscarPedidoPorIdRepository(dados: any){
+export async function buscarPedidoPorIdRepository(dados: number): Promise<QueryResult<any>>{
    const resultado = await pool.query(`
        SELECT 
          itens.nome_item,
@@ -60,7 +60,7 @@ export async function buscarPedidoPorIdRepository(dados: any){
       
 }
 
-export async function criarPedidoRepository(id: string, id_comanda: string){
+export async function criarPedidoRepository(id: string, id_comanda: string): Promise<QueryResult<any>> {
    try {
       const resultado = await pool.query(`
          INSERT INTO pedidos (numero_pedido, id_comanda) 
@@ -75,7 +75,7 @@ export async function criarPedidoRepository(id: string, id_comanda: string){
       throw error;
    }
 }
-export async function deletarPedidoRepository(id: any){
+export async function deletarPedidoRepository(id: number): Promise<QueryResult<any>>{
    try{
       const resultado = await pool.query('DELETE FROM pedidos WHERE id_pedido = ($1) RETURNING *',[id])
       return resultado

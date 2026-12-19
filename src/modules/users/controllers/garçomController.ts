@@ -23,8 +23,9 @@ try{
 export async function buscarPedidoPorIdController(req: Request, res: Response): Promise<Response>{
 try{
    const {id} = req.params
+   const numberId = Number(id)
 
-   const resultado = await buscarPedidoPorIdRepository(id)
+   const resultado = await buscarPedidoPorIdRepository(numberId)
 
    return res.status(200).json(resultado.rows)
       
@@ -52,8 +53,9 @@ export async function deletarPedidoController(req: Request, res: Response){
    try{
       
       const {id} = req.params
+      const numberId = Number(id)
 
-      const resultado = await deletarPedidoRepository(id)
+      const resultado = await deletarPedidoRepository(numberId)
 
       if (resultado.rowCount === 0) {
          return res.status(404).json({mensagem: "pedido não encontrado"})
